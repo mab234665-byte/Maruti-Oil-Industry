@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gallery Page</title>
+<link rel="stylesheet" href="css/styles.css">
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f8f8f8;
+  }
+
+  h1, h2 {
+    text-align: center;
+    color: #333;
+  }
+
+  main {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding-top: 30px;
+  }
+
+  .section-block {
+    margin: 50px 0;
+  }
+
+  /* ---------------- GALLERY GRID ---------------- */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    justify-items: center;
+  }
+
+  .gallery-card {
+    width: 100%;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .gallery-card img {
+    width: 100%;
+    max-height: 270px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .gallery-card:hover {
+    transform: scale(1.03);
+    transition: 0.3s ease;
+  }
+
+  @media (max-width: 600px) {
+    .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+    .gallery-card img {
+      max-height: 220px;
+    }
+  }
+
+  /* ---------------- FULLSCREEN MODAL ---------------- */
+  .img-modal {
+    display: none;
+    position: fixed;
+    z-index: 99999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+  }
+
+  .img-modal-content {
+    max-width: 90%;
+    max-height: 85%;
+    border-radius: 8px;
+  }
+
+  /* Close Button */
+  .close-btn {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+  }
+
+  /* Next / Prev Buttons */
+  .prev-btn, .next-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    font-size: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 20px;
+    user-select: none;
+  }
+
+  .prev-btn { left: 20px; }
+  .next-btn { right: 20px; }
+
+</style>
+
+</head>
+<body>
+
+<header class="container navbar"> 
+    <img src="assets/hero.jpg" alt="logo" height="90px" width="90px"> 
+	<button id="navToggle" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">☰</button> 
+	    <nav id="navLinks" class="nav-links"> 
+		 <a href="index.html">Home</a> 
+        	 <a href="products.html">Products</a> 
+	         <a href="gallery.html">Gallery</a> 
+		 <a href="about.html">About</a> 
+		 <a href="contact.html">Contact</a>
+	   </nav> 
+</header>
+
+<main>
+  <h1>Our Gallery</h1>
+
+  <!-- Office Section -->
+  <div class="section-block">
+    <h2>Office & Work Area</h2>
+    <div class="gallery-grid">
+      <div class="gallery-card"><img src="assets/gallery-1.png" alt=""></div>
+      <div class="gallery-card"><img src="assets/gallery-2.jpg" alt=""></div>
+      <div class="gallery-card"><img src="assets/gallery-4.avif" alt=""></div>
+    </div>
+  </div>
+
+  <br><br><br><hr><br><br>
+
+  <!-- Machinery Section -->
+  <div class="section-block">
+    <h2>Machinery & Production Area</h2>
+    <div class="gallery-grid">
+      <div class="gallery-card"><img src="assets/gallery-5.jpeg" alt=""></div>
+      <div class="gallery-card"><img src="assets/gallery-6.jpeg" alt=""></div>
+    </div>
+  </div>
+
+  <br><br><br><hr><br><br>
+
+  <!-- Product Section -->
+  <div class="section-block">
+    <h2>Product Gallery</h2>
+    <div class="gallery-grid">
+      <div class="gallery-card"><img src="assets/product-1.png"></div>
+      <div class="gallery-card"><img src="assets/product-2.png"></div>
+      <div class="gallery-card"><img src="assets/product-3.png"></div>
+      <div class="gallery-card"><img src="assets/product-4.jpg"></div>
+      <div class="gallery-card"><img src="assets/gallery-3.png"></div>
+      <div class="gallery-card"><img src="assets/gallery-8.jpeg"></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FULLSCREEN MODAL -->
+<div class="img-modal" id="imgModal">
+  <span class="close-btn" id="closeBtn">&times;</span>
+  <span class="prev-btn" id="prevBtn">&#10094;</span>
+  <img class="img-modal-content" id="modalImage">
+  <span class="next-btn" id="nextBtn">&#10095;</span>
+</div>
+
+<script>
+  const modal = document.getElementById("imgModal");
+  const modalImg = document.getElementById("modalImage");
+  const closeBtn = document.getElementById("closeBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const prevBtn = document.getElementById("prevBtn");
+
+  const images = document.querySelectorAll(".gallery-card img");
+  let currentIndex = 0;
+
+  // Open image
+  images.forEach((img, index) => {
+    img.addEventListener("click", () => {
+      modal.style.display = "flex";
+      modalImg.src = img.src;
+      currentIndex = index;
+    });
+  });
+
+  // Close modal
+  closeBtn.onclick = () => modal.style.display = "none";
+
+  // Next image
+  nextBtn.onclick = () => {
+    currentIndex = (currentIndex + 1) % images.length;
+    modalImg.src = images[currentIndex].src;
+  };
+
+  // Previous image
+  prevBtn.onclick = () => {
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    modalImg.src = images[currentIndex].src;
+  };
+
+  // Close modal when clicking outside image
+  modal.onclick = (e) => {
+    if (e.target === modal) modal.style.display = "none";
+  };
+</script>
+<script src="js/script.js"></script>
+
+</body>
+</html>

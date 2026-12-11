@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contact — Maruti Oil Industries</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="container navbar">
+  <img src="assets/hero.jpg" alt="logo" style="height:70px;width:70px;;object-fit:cover;">
+  <button id="navToggle">☰</button>
+  <nav id="navLinks" class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" class="active">Contact</a>
+  </nav>
+</header>
+
+<main class="container">
+  <h1>Contact Us</h1>
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:30px; margin-top:20px">
+    
+    <div>
+      <form id="contactForm">
+        <div class="form-group">
+          <label>Name</label>
+          <input id="name" class="form-control" placeholder="Your Name" required>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input id="phone" type="tel" class="form-control" placeholder="Your Mobile Number" required>
+        </div>
+	 <div class="form-group">
+          <label>Address</label>
+          <textarea id="address" class="form-control" rows="4" placeholder="Enter your address..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="message" class="form-control" rows="4" placeholder="Requirement..." required></textarea>
+        </div>
+        <button id="whatsappBtn" class="btn">Send via WhatsApp</button>
+      </form>
+    </div>
+
+    <aside style="background:#fff; padding:20px; border-radius:12px; border:1px solid #eee; height:fit-content;">
+      <h3 style="margin-top:0">Visit / Call</h3>
+      <p>
+        <strong>Address:</strong><br>
+        <a href="https://www.google.com/maps/place/Maruti+oil+industries/@21.111342,71.7293591,18z/data=!4m14!1m7!3m6!1s0x3be23bbd7611768b:0xa8c03e87a76a1ea6!2sMaruti+oil+industries!8m2!3d21.1112945!4d71.7306734!16s%2Fg%2F11l1dj9np1!3m5!1s0x3be23bbd7611768b:0xa8c03e87a76a1ea6!8m2!3d21.1112945!4d71.7306734!16s%2Fg%2F11l1dj9np1?entry=ttu&g_ep=EgoyMDI1MTExNy4wIKXMDSoASAFQAw%3D%3D"
+           target="_blank" style="color:black;text-decoration:none;">
+           <br><b>Survey No.169/P, 1-Mahuva Savarkundla Road, Mahuva, Bhavnagar – 364290 </b>  (click here for complete direction)
+        </a>
+      </p>
+      <p><strong>Phone:</strong><br>
+	<b><a href="tel:+919824828114" style="color:black;text-decoration:none;">+91 98248 28114</a><br>
+	<a href="tel:+919106832335" style="color:black;text-decoration:none;">+91 91068 32335 </b> (click on number to call us)</a>
+     </p>
+     <p><strong>Email:</strong><br>
+	<b><a href="mailto:marutioilind2008@gmail.com" style="color:black;text-decoration:none;">marutioilind2008@gmail.com </b>(click on mail to mail us)</a>
+     </p>
+    </aside>
+
+  </div>
+</main>
+
+<footer class="container footer">
+  <div><p><strong>Maruti Oil Industries</strong></p></div>
+  <div><p>© <span id="year"></span> All Rights Reserved.</p></div>
+  <div style="text-align:right;">
+    <p style="font-size:0.9rem; color:#6b7280;">Developed by Baraiya Meet</p>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
