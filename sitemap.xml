@@ -1,25 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-<url>
-<loc>https://mab234665-byte.github.io/Maruti-Oil-Industry/</loc>
-</url>
-
-<url>
-<loc>https://mab234665-byte.github.io/Maruti-Oil-Industry/about.html</loc>
-</url>
-
-<url>
-<loc>https://mab234665-byte.github.io/Maruti-Oil-Industry/products.html</loc>
-</url>
-
-<url>
-<loc>https://mab234665-byte.github.io/Maruti-Oil-Industry/gallery.html</loc>
-</url>
-
-<url>
-<loc>https://mab234665-byte.github.io/Maruti-Oil-Industry/contact.html</loc>
-</url>
-
+  <url>
+    <loc>https://mab234665-byte.github.io/Maruti-Oil-Industry/</loc>
+  </url>
+  <url>
+    <loc>https://mab234665-byte.github.io/Maruti-Oil-Industry/about.html</loc>
+  </url>
+  <url>
+    <loc>https://mab234665-byte.github.io/Maruti-Oil-Industry/products.html</loc>
+  </url>
+  <url>
+    <loc>https://mab234665-byte.github.io/Maruti-Oil-Industry/gallery.html</loc>
+  </url>
+  <url>
+    <loc>https://mab234665-byte.github.io/Maruti-Oil-Industry/contact.html</loc>
+  </url>
 </urlset>
