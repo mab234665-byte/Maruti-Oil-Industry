@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mab234665-byte.github.io/Maruti-Oil-Industry/sitemap.xml
